@@ -1,1346 +1,1330 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIMAR.RANI — Technical Project Coordinator & Business Analyst</title>
-  <meta name="description" content="Technical Project Coordinator and Business Analyst turning business needs into sprint-ready work and predictable software releases." />
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              indigo: '#6366f1',
-              emerald: '#10b981',
-              slateDark: '#090d16',
-              cardDark: '#111827',
-            }
-          }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simar | Technical Business Analyst & Project Coordinator</title>
+<meta name="description" content="Simar — Technical Business Analyst and Project Coordinator. Led a 16+ member Agile team, shipped 8 production releases, wrote 150+ Jira user stories and validated 40+ FastAPI endpoints." />
+<meta property="og:title" content="Simar | Technical Business Analyst & Project Coordinator" />
+<meta property="og:description" content="Bridging business strategy, product requirements and engineering execution." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#faf9f6" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%234f46e5%22/><text x=%2250%22 y=%2268%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2254%22 fill=%22white%22 text-anchor=%22middle%22>S</text></svg>" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+      },
+      colors: {
+        paper: '#faf9f6',
+        carbon: '#0b0f17',
+        indigo: {
+          50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+          400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+          800: '#3730a3', 900: '#312e81', 950: '#1e1b4b'
+        },
+        coral: {
+          50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74',
+          400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c'
         }
       }
-    };
-  </script>
+    }
+  }
+};
+(function () {
+  try {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.005em;
+}
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
 
-  <!-- Mermaid.js CDN for Live Sequence Diagram Rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+/* Blueprint dot matrix background */
+.bg-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.dark .bg-dots {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+}
 
-  <style>
-    /* Custom subtle architectural grid & 3D tilt utilities */
-    :root {
-      --bg-grid-light: rgba(15, 23, 42, 0.04);
-      --bg-grid-dark: rgba(255, 255, 255, 0.03);
-    }
+/* Bento Card + Subtle Spotlight */
+.bento-card {
+  position: relative;
+  border-radius: 1.5rem;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.28), transparent 45%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.bento-card:hover::before {
+  opacity: 1;
+}
+.bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.09);
+}
+.dark .bento-card:hover {
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65);
+}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
 
-    .bg-architectural-grid {
-      background-size: 36px 36px;
-      background-image: 
-        linear-gradient(to right, var(--bg-grid-light) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--bg-grid-light) 1px, transparent 1px);
-    }
+/* Floating Pill Nav Links */
+.pill-link {
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.pill-link.active {
+  background-color: rgba(79, 70, 229, 0.1);
+  color: #4f46e5;
+  font-weight: 600;
+}
+.dark .pill-link.active {
+  background-color: rgba(129, 140, 248, 0.16);
+  color: #a5b4fc;
+}
 
-    .dark .bg-architectural-grid {
-      background-image: 
-        linear-gradient(to right, var(--bg-grid-dark) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--bg-grid-dark) 1px, transparent 1px);
-    }
-
-    /* 3D Perspective Card & Cursor Spotlight */
-    .tilt-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-      will-change: transform;
-    }
-
-    .tilt-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(99, 102, 241, 0.14),
-        transparent 65%
-      );
-      z-index: 1;
-    }
-
-    .dark .tilt-card::before {
-      background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(99, 102, 241, 0.22),
-        transparent 65%
-      );
-    }
-
-    .tilt-card:hover::before {
-      opacity: 1;
-    }
-
-    /* Respect reduced motion preferences */
-    @media (prefers-reduced-motion: reduce) {
-      .tilt-card {
-        transform: none !important;
-        transition: none !important;
-      }
-      .tilt-card::before {
-        display: none;
-      }
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.35);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.55);
-    }
-
-    /* Active nav link underline indicator */
-    .nav-link.active {
-      color: #6366f1;
-      font-weight: 600;
-    }
-    .dark .nav-link.active {
-      color: #818cf8;
-    }
-
-    /* Ensure Mermaid diagram SVG scales responsively */
-    #mermaid-container svg {
-      max-width: 100%;
-      height: auto;
-      margin: 0 auto;
-    }
-  </style>
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+@media print {
+  header, #menu-btn, #progress, #cert-modal, #toast, .no-print { display: none !important; }
+  body { background: #fff !important; color: #0f172a !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .panel { display: block !important; margin-bottom: 2rem; }
+}
+</style>
 </head>
+<body class="bg-paper text-slate-800 dark:bg-carbon dark:text-slate-200 transition-colors duration-300 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
 
-<body class="bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<!-- Ambient Background -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+  <div class="absolute inset-0 bg-dots opacity-80"></div>
+  <div class="absolute -top-40 left-1/4 w-[34rem] h-[34rem] rounded-full bg-indigo-500/[0.06] dark:bg-indigo-500/[0.09] blur-3xl"></div>
+  <div class="absolute top-[36rem] -right-32 w-[30rem] h-[30rem] rounded-full bg-coral-500/[0.05] dark:bg-coral-500/[0.07] blur-3xl"></div>
+</div>
 
-  <!-- Ambient Top Gradient Glow -->
-  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] overflow-hidden">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[860px] rounded-full bg-indigo-500/15 dark:bg-indigo-500/20 blur-[120px]"></div>
-    <div class="absolute top-12 right-1/4 h-[260px] w-[360px] rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 blur-[100px]"></div>
-  </div>
+<!-- Top Reading Progress -->
+<div id="progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-indigo-600 via-violet-500 to-coral-500 z-[60]"></div>
 
-  <!-- Toast Notification Banner (No alert() used) -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700/80">
-    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-    </span>
-    <span id="toast-message">Copied to clipboard</span>
-  </div>
+<!-- Floating Pill Header -->
+<header class="sticky top-4 z-50 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto rounded-full px-3.5 sm:px-5 h-14 flex items-center justify-between bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 shadow-lg shadow-slate-900/[0.04] dark:shadow-black/40">
+    <a href="#top" class="flex items-center gap-3 pl-1 group">
+      <span class="w-8 h-8 rounded-full bg-slate-900 dark:bg-indigo-500 text-white dark:text-slate-950 font-display font-bold text-sm grid place-items-center group-hover:scale-105 transition-transform">S</span>
+      <span class="font-display font-bold text-[15px] text-slate-900 dark:text-white tracking-tight">Simar</span>
+      <span class="hidden lg:inline-block text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">BA · PM</span>
+    </a>
 
-  <!-- Sticky Glassmorphic Header -->
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#090d16]/80 backdrop-blur-md transition-colors duration-300">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-      <!-- Brand -->
-      <a href="#" class="group flex items-center gap-2 font-mono text-base font-bold tracking-wider text-slate-900 dark:text-white">
-        <span class="inline-block h-2.5 w-2.5 rounded-full bg-indigo-500 group-hover:scale-125 transition-transform"></span>
-        <span>SIMAR<span class="text-indigo-600 dark:text-indigo-400">.</span>RANI</span>
+    <nav class="hidden md:flex items-center gap-1.5 text-[13px] font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
+      <a class="pill-link px-3.5 py-1.5 rounded-full hover:text-slate-900 dark:hover:text-white" href="#experience">Experience</a>
+      <a class="pill-link px-3.5 py-1.5 rounded-full hover:text-slate-900 dark:hover:text-white" href="#casestudies">Case Study</a>
+      <a class="pill-link px-3.5 py-1.5 rounded-full hover:text-slate-900 dark:hover:text-white" href="#projects">Projects</a>
+      <a class="pill-link px-3.5 py-1.5 rounded-full hover:text-slate-900 dark:hover:text-white" href="#skills">Skills</a>
+      <a class="pill-link px-3.5 py-1.5 rounded-full hover:text-slate-900 dark:hover:text-white" href="#certifications">Credentials</a>
+      <a class="pill-link px-3.5 py-1.5 rounded-full hover:text-slate-900 dark:hover:text-white" href="#education">Education</a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700/80 bg-paper dark:bg-slate-800/80 grid place-items-center hover:border-indigo-500/60 transition">
+        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white dark:text-slate-950 text-xs font-semibold transition">
+        <span>Let's Talk</span>
+        <span>→</span>
       </a>
-
-      <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#me" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1">About</a>
-        <a href="#experience" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1">Experience</a>
-        <a href="#methodology" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1">Approach</a>
-        <a href="#projects" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1">Projects</a>
-        <a href="#skills" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1">Skills</a>
-        <a href="#artifacts" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1">Artifacts</a>
-        <a href="#education" class="nav-link hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors py-1">Education</a>
-      </nav>
-
-      <!-- Right Controls: Theme Toggle + Contact CTA + Mobile Hamburger -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Theme Toggle Button -->
-        <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Theme" title="Toggle Dark / Light Theme"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="icon-sun" class="h-5 w-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="icon-moon" class="h-5 w-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
-
-        <!-- Contact CTA -->
-        <a href="#contact" class="hidden sm:inline-flex items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 text-sm font-semibold shadow-sm shadow-indigo-500/25 transition-all">
-          Contact
-        </a>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
-          class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-all">
-          <svg id="menu-open-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-close-icon" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+      <button id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 grid place-items-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b101d] px-4 pt-3 pb-5 space-y-1">
-      <a href="#me" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70">About</a>
-      <a href="#experience" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70">Experience</a>
-      <a href="#methodology" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70">Approach</a>
-      <a href="#projects" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70">Projects</a>
-      <a href="#skills" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70">Skills</a>
-      <a href="#artifacts" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70">Artifacts</a>
-      <a href="#education" class="mobile-nav-link block rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70">Education</a>
-      <div class="pt-2">
-        <a href="#contact" class="mobile-nav-link flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-3 text-base font-semibold text-white">Contact</a>
-      </div>
-    </div>
-  </header>
+  <!-- Mobile Dropdown -->
+  <nav id="mobile-nav" class="hidden md:hidden max-w-5xl mx-auto mt-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-5 text-sm font-medium space-y-2 shadow-xl" aria-label="Mobile">
+    <a class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" href="#experience">Experience</a>
+    <a class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" href="#casestudies">Case Study</a>
+    <a class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" href="#projects">Projects</a>
+    <a class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" href="#skills">Skills</a>
+    <a class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" href="#certifications">Credentials</a>
+    <a class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" href="#education">Education</a>
+    <a class="block px-3.5 py-2.5 rounded-xl bg-indigo-600 text-white text-center font-semibold mt-3" href="#contact">Get in Touch</a>
+  </nav>
+</header>
 
-  <main class="bg-architectural-grid">
+<main id="top" class="max-w-5xl mx-auto px-5 sm:px-8">
 
-    <!-- HERO SECTION -->
-    <section class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
-      <div class="max-w-3xl">
-        <!-- Status Pill -->
-        <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-700 dark:text-emerald-300 mb-6">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+<!-- BENTO HERO -->
+<section class="pt-12 pb-20 md:pt-16 md:pb-24">
+  <div class="grid lg:grid-cols-12 gap-7 items-stretch">
+
+    <!-- Main Intro Card -->
+    <div class="lg:col-span-8 bento-card reveal p-8 sm:p-11 bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between">
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+            <span class="relative flex w-2 h-2">
+              <span class="absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-75 animate-ping"></span>
+              <span class="relative w-2 h-2 rounded-full bg-emerald-500"></span>
+            </span>
+            Available for BA, Project Coordinator & Junior PM roles
           </span>
-          <span>Open to Project Coordinator &amp; Business Analyst roles</span>
+          <span class="text-xs font-mono text-slate-400">Mohali · India</span>
         </div>
 
-        <!-- Hero Headline -->
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-          Turning requirements into <span class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-emerald-500 dark:from-indigo-400 dark:via-indigo-300 dark:to-emerald-400 bg-clip-text text-transparent">predictable releases</span>
+        <h1 class="text-[2.15rem] sm:text-[2.85rem] lg:text-[3.15rem] font-extrabold text-slate-900 dark:text-white leading-[1.15]">
+          Hi, I'm Simar — I turn complex ideas into software that
+          <span class="font-serif-editorial italic font-normal text-[2.5rem] sm:text-[3.3rem] lg:text-[3.65rem] text-indigo-600 dark:text-indigo-400">actually ships.</span>
         </h1>
 
-        <!-- Hero Subtitle -->
-        <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
-          Technical Project Coordinator and Business Analyst with 10+ months of experience delivering web and mobile software with cross-functional teams of 16+. Computer Science background with hands-on Python, SQL and REST APIs, turning business needs into sprint-ready work and on-time releases.
+        <p class="text-[15.5px] sm:text-[16.5px] text-slate-600 dark:text-slate-300 leading-[1.78] max-w-[62ch]">
+          Technical Business Analyst & Project Coordinator bridging stakeholder goals and a 16+ member engineering team. I write clear product specs, validate FastAPI endpoints, and guide Agile sprints across production releases while pursuing an MBA in Data Science.
         </p>
+      </div>
 
-        <!-- Hero CTAs -->
-        <div class="mt-8 flex flex-wrap items-center gap-3.5">
-          <a href="#experience" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 text-sm sm:text-base font-semibold shadow-lg shadow-indigo-600/20 transition-all">
-            <span>View Experience</span>
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
+      <div class="flex flex-wrap items-center gap-3.5 pt-9 mt-9 border-t border-slate-100 dark:border-slate-800/80">
+        <a href="#casestudies" class="px-6 py-3.5 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition inline-flex items-center gap-2">
+          <span>Explore Talyn360 Case Study</span>
+          <span>↓</span>
+        </a>
+        <a href="https://www.linkedin.com/in/simarb1" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-full border border-slate-200 dark:border-slate-700 bg-paper dark:bg-slate-800/70 hover:border-indigo-500/60 text-sm font-semibold text-slate-700 dark:text-slate-200 transition inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/simar755" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-full border border-slate-200 dark:border-slate-700 bg-paper dark:bg-slate-800/70 hover:border-indigo-500/60 text-sm font-semibold text-slate-700 dark:text-slate-200 transition inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button id="print-btn" type="button" class="no-print px-5 py-3.5 rounded-full border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 text-xs font-mono font-medium text-slate-600 dark:text-slate-300 transition">
+          Print / PDF
+        </button>
+      </div>
+    </div>
 
-          <a href="mailto:bajajsimer@gmail.com?subject=Resume%20Request%20-%20Simar%20Rani" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/90 hover:border-indigo-500/60 text-slate-800 dark:text-slate-100 px-5 py-3 text-sm sm:text-base font-semibold shadow-sm transition-all">
-            <svg class="h-4 w-4 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span>Request Resume</span>
-          </a>
+    <!-- Right Bento Stack: Metrics + Academic Snapshot -->
+    <div class="lg:col-span-4 flex flex-col gap-7">
+      <!-- Delivery Impact Card -->
+      <div class="bento-card reveal flex-1 p-7 sm:p-8 bg-slate-900 dark:bg-slate-900/95 text-white border border-slate-800 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-6">
+          <span class="text-xs font-mono uppercase tracking-widest text-indigo-300">Delivery Track Record</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-coral-500"></span>
+        </div>
 
-          <a href="https://www.linkedin.com/in/simarb1/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 hover:border-indigo-500/60 text-slate-700 dark:text-slate-200 px-5 py-3 text-sm sm:text-base font-semibold transition-all">
-            <svg class="h-4 w-4 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-display text-3xl font-bold text-white"><span data-count="8">0</span>+</div>
+            <div class="text-xs text-slate-400 mt-1.5 leading-snug">Production releases</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-display text-3xl font-bold text-indigo-300"><span data-count="16">0</span>+</div>
+            <div class="text-xs text-slate-400 mt-1.5 leading-snug">Team members led</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-display text-3xl font-bold text-emerald-300"><span data-count="150">0</span>+</div>
+            <div class="text-xs text-slate-400 mt-1.5 leading-snug">Jira user stories</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div class="font-display text-3xl font-bold text-coral-300"><span data-count="40">0</span>+</div>
+            <div class="text-xs text-slate-400 mt-1.5 leading-snug">APIs verified</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-slate-400">
+          <span>B.Tech CSE · 8.9 CGPA</span>
+          <span class="text-indigo-300">MBA Data Science</span>
         </div>
       </div>
 
-      <!-- KPI Strip (3D Tilt Cards) -->
-      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-          <div class="relative z-10">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">16+</span>
-              <span class="rounded-lg bg-indigo-500/10 p-2 text-indigo-600 dark:text-indigo-400">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </span>
-            </div>
-            <p class="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">Cross-functional team coordinated</p>
-          </div>
-        </div>
-
-        <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-          <div class="relative z-10">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400">95%</span>
-              <span class="rounded-lg bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </span>
-            </div>
-            <p class="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">On-time sprint completion</p>
-          </div>
-        </div>
-
-        <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-          <div class="relative z-10">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-3xl sm:text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">30%</span>
-              <span class="rounded-lg bg-indigo-500/10 p-2 text-indigo-600 dark:text-indigo-400">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </span>
-            </div>
-            <p class="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">Less developer rework</p>
-          </div>
-        </div>
-
-        <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-          <div class="relative z-10">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400">25%</span>
-              <span class="rounded-lg bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </span>
-            </div>
-            <p class="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">Faster bug triage &amp; MTTR</p>
-          </div>
-        </div>
+      <!-- Core Edge Card -->
+      <div class="bento-card reveal p-7 sm:p-8 bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/40">
+        <div class="text-xs font-mono uppercase tracking-wider text-indigo-700 dark:text-indigo-300 font-semibold mb-2.5">Hybrid Advantage</div>
+        <p class="text-[14.5px] text-slate-700 dark:text-slate-300 leading-[1.7]">
+          Former Python & FastAPI backend intern turned Business Analyst — fluent in both <strong class="text-slate-900 dark:text-white">stakeholder strategy</strong> and <strong class="text-slate-900 dark:text-white">API architecture</strong>.
+        </p>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- ABOUT ME SECTION -->
-    <section id="me" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div class="lg:col-span-4">
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">About me</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Who I am</h2>
-          </div>
-          <div class="lg:col-span-8">
-            <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-8 shadow-sm">
-              <p class="relative z-10 text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-                I’m a Computer Science graduate who moved from backend development into project and business analysis work. Having built APIs myself, I can talk to developers in their own terms, check that requirements are testable, and keep QA, design and engineering moving in the same direction. I’m looking for Project Coordinator and Business Analyst roles where clear requirements and predictable releases matter.
-              </p>
-              <div class="relative z-10 mt-6 pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-3 text-xs font-mono text-slate-600 dark:text-slate-400">
-                <span class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-3 py-1.5">API-Literate BA</span>
-                <span class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-3 py-1.5">Testable Requirements</span>
-                <span class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-3 py-1.5">Cross-Functional Alignment</span>
-                <span class="rounded-lg bg-slate-100 dark:bg-slate-800/90 px-3 py-1.5">Predictable Sprint Delivery</span>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- 3 Value Pillars -->
+  <div class="grid md:grid-cols-3 gap-7 mt-7">
+    <div class="bento-card reveal p-7 sm:p-8 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">01 // CLARITY</span>
+        <span class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 grid place-items-center text-sm font-bold">BRD</span>
       </div>
-    </section>
+      <h3 class="font-bold text-[17px] text-slate-900 dark:text-white pt-1">Structured Requirements</h3>
+      <p class="text-[14.5px] text-slate-600 dark:text-slate-400 leading-[1.72]">
+        BRDs, FRDs, and Jira epics ship with unambiguous acceptance criteria and Figma wireframes so developers and QA execute smoothly.
+      </p>
+    </div>
 
-    <!-- PROFESSIONAL EXPERIENCE SECTION -->
-    <section id="experience" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Career</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Professional Experience</h2>
-        </div>
-
-        <div class="relative pl-6 sm:pl-8 border-l-2 border-indigo-500/40 dark:border-indigo-500/30">
-          <!-- Timeline Node -->
-          <span class="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-4 border-white dark:border-[#090d16] bg-indigo-600 dark:bg-indigo-400"></span>
-
-          <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 p-6 sm:p-8 shadow-sm">
-            <div class="relative z-10">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-5 border-b border-slate-200/80 dark:border-slate-800">
-                <div>
-                  <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Alpha IT Managed Services</h3>
-                  <p class="mt-1 text-sm sm:text-base font-medium text-indigo-600 dark:text-indigo-400">Business Analyst / Project Coordinator · Mohali</p>
-                </div>
-                <span class="inline-flex items-center self-start sm:self-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/90 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-                  Oct. 2025 – Aug. 2026
-                </span>
-              </div>
-
-              <ul class="mt-6 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                <li class="flex items-start gap-3">
-                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
-                  <span>Led delivery coordination for <strong class="font-semibold text-slate-900 dark:text-white">Talyn360</strong> (recruitment platform) and <strong class="font-semibold text-slate-900 dark:text-white">Campus Closet</strong> (Flutter mobile app) with a 16-member team across Frontend, Backend, Mobile, UI/UX and QA.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
-                  <span>Authored BRDs, FRDs, SRS documents and Epics, breaking features into <strong class="font-semibold text-slate-900 dark:text-white">100+ Jira user stories</strong> with acceptance criteria, cutting requirement-clarification delays by 30%.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
-                  <span>Validated FastAPI payloads and REST API integration requirements with developers, cutting rework by 30%.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
-                  <span>Facilitated sprint ceremonies, sustaining a <strong class="font-semibold text-slate-900 dark:text-white">95% on-time sprint completion rate</strong>.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
-                  <span>Led UAT and sanity testing, standardized defect documentation, and built Frontend and Backend Jira dashboards, reducing triage time and MTTR by 25%.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+    <div class="bento-card reveal p-7 sm:p-8 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono font-semibold text-coral-600 dark:text-coral-400">02 // FLUENCY</span>
+        <span class="w-9 h-9 rounded-xl bg-coral-500/10 text-coral-600 dark:text-coral-400 grid place-items-center text-sm font-bold">API</span>
       </div>
-    </section>
+      <h3 class="font-bold text-[17px] text-slate-900 dark:text-white pt-1">Technical Depth</h3>
+      <p class="text-[14.5px] text-slate-600 dark:text-slate-400 leading-[1.72]">
+        Having built FastAPI services and RAG pipelines first, I inspect JSON contracts in Postman, challenge estimates, and catch edge cases early.
+      </p>
+    </div>
 
-    <!-- PROJECT EXECUTION FRAMEWORK SECTION -->
-    <section id="methodology" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">How I deliver</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Project Execution Framework</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Step 01 -->
-          <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="flex items-center justify-between mb-5">
-                <span class="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-lg">01</span>
-                <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Discovery &amp; Scoping</h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Elicit stakeholder requirements, document edge cases and constraints, and produce clear BRD/FRD documentation so everyone starts aligned.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 02 -->
-          <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="flex items-center justify-between mb-5">
-                <span class="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-lg">02</span>
-                <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">API Contracts &amp; Sprint Mapping</h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Validate payload schemas and endpoints with developers, then decompose scope into Epics and sprint-ready Jira stories with acceptance criteria.
-              </p>
-            </div>
-          </div>
-
-          <!-- Step 03 -->
-          <div class="tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="flex items-center justify-between mb-5">
-                <span class="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-lg">03</span>
-                <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">UAT, Triage &amp; Release</h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Run UAT cycles, enforce structured bug triage in Jira, and give leadership real-time visibility through dashboards and status reports.
-              </p>
-            </div>
-          </div>
-        </div>
+    <div class="bento-card reveal p-7 sm:p-8 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">03 // EVIDENCE</span>
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 grid place-items-center text-sm font-bold">KPI</span>
       </div>
-    </section>
+      <h3 class="font-bold text-[17px] text-slate-900 dark:text-white pt-1">Data-Backed Decisions</h3>
+      <p class="text-[14.5px] text-slate-600 dark:text-slate-400 leading-[1.72]">
+        Funnel diagnostics, SQL queries, and Power BI dashboards connect every sprint release directly to measurable business outcomes.
+      </p>
+    </div>
+  </div>
+</section>
 
-    <!-- PROJECTS & DELIVERABLES SECTION -->
-    <section id="projects" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Case studies</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Projects &amp; Deliverables</h2>
+<!-- SECTIONS CONTAINER WITH GENEROUS BREATHING ROOM -->
+<div class="space-y-28 sm:space-y-32 pb-24">
+
+<!-- EXPERIENCE -->
+<section id="experience" class="pt-16 border-t border-slate-200/90 dark:border-slate-800/90">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+    <div>
+      <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">01 / Experience</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Career Progression</h2>
+    </div>
+    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md leading-relaxed">
+      From engineering Python microservices to leading cross-functional Agile delivery.
+    </p>
+  </div>
+
+  <div class="space-y-8">
+    <!-- Role 1 -->
+    <article class="bento-card reveal p-7 sm:p-10 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 mb-7 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="text-xl sm:text-[22px] font-bold text-slate-900 dark:text-white">Business Analyst & Project Coordinator</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Product & Delivery</span>
           </div>
-
-          <!-- Category Filter Pills -->
-          <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
-            <button type="button" data-filter="all" class="project-filter-btn active rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
-              All
-            </button>
-            <button type="button" data-filter="agile" class="project-filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50">
-              Agile Delivery
-            </button>
-            <button type="button" data-filter="bi-ml" class="project-filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50">
-              BI &amp; ML
-            </button>
-            <button type="button" data-filter="vision" class="project-filter-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50">
-              Vision
-            </button>
-          </div>
+          <p class="text-[15px] font-medium text-slate-600 dark:text-slate-400 mt-2">Alpha IT Managed Services · Mohali, India</p>
         </div>
-
-        <!-- Featured Case Studies (Top 2) -->
-        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- 1. Talyn360 -->
-          <article data-category="agile" class="project-card tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Case study · Agile delivery</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Talyn360 Recruitment Platform</h3>
-
-              <div class="mt-4 space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                <p><strong class="font-semibold text-slate-900 dark:text-white">Context:</strong> Recruitment web platform built by a 16-member team (Frontend, Backend, UI/UX, QA).</p>
-                <p><strong class="font-semibold text-slate-900 dark:text-white">My role:</strong> Business Analyst / Project Coordinator.</p>
-                <p><strong class="font-semibold text-slate-900 dark:text-white">What I did:</strong> Wrote BRDs, FRDs and Epics; broke them into 100+ Jira stories with acceptance criteria; validated FastAPI payloads with developers; ran sprint ceremonies and UAT.</p>
-                <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3.5 text-slate-800 dark:text-emerald-200">
-                  <strong class="font-semibold text-emerald-700 dark:text-emerald-300">Result:</strong> 30% fewer requirement-clarification delays, 30% less rework, 95% on-time sprints.
-                </div>
-              </div>
-            </div>
-
-            <div class="relative z-10 mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2">
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Scrum</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Jira</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">FastAPI</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">UAT</span>
-            </div>
-          </article>
-
-          <!-- 2. Campus Closet -->
-          <article data-category="agile" class="project-card tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Case study · Mobile delivery</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Campus Closet</h3>
-
-              <div class="mt-4 space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                <p><strong class="font-semibold text-slate-900 dark:text-white">Context:</strong> Flutter iOS app delivered by a cross-functional team.</p>
-                <p><strong class="font-semibold text-slate-900 dark:text-white">My role:</strong> Project Coordinator.</p>
-                <p><strong class="font-semibold text-slate-900 dark:text-white">What I did:</strong> Aligned product, design, engineering and QA on priorities, scope and timelines, from planning through testing and release readiness.</p>
-              </div>
-            </div>
-
-            <div class="relative z-10 mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2">
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Flutter</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Agile</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">QA</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Release</span>
-            </div>
-          </article>
-
-          <!-- 3. Blinkit Sales & Inventory Analytics -->
-          <article data-category="bi-ml" class="project-card tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-            <div class="relative z-10">
-              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Technical project · BI</span>
-              <h3 class="mt-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Blinkit Sales &amp; Inventory Analytics</h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Built Power BI dashboards and Excel models analyzing sales, outlet distribution, inventory movement and customer satisfaction.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2">
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Power BI</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Excel</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">SQL</span>
-            </div>
-          </article>
-
-          <!-- 4. Medical Insurance Cost Estimator -->
-          <article data-category="bi-ml" class="project-card tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
-            <div class="relative z-10">
-              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Technical project · ML</span>
-              <h3 class="mt-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Medical Insurance Cost Estimator</h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Compared Linear Regression, SVM and Decision Tree models with hyperparameter tuning to reach an 86% R² score.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2">
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Python</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Scikit-learn</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Pandas</span>
-            </div>
-          </article>
-
-          <!-- 5. Biometric & Image Processing -->
-          <article data-category="vision" class="project-card tilt-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#111827]/95 p-6 sm:p-7 shadow-sm flex flex-col justify-between lg:col-span-2">
-            <div class="relative z-10">
-              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Technical project · Vision</span>
-              <h3 class="mt-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Biometric &amp; Image Processing</h3>
-              <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Built image enhancement and recognition algorithms with Gabor filtering, skeletonization and OpenCV for identity verification.
-              </p>
-            </div>
-            <div class="relative z-10 mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2">
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">OpenCV</span>
-              <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Python</span>
-            </div>
-          </article>
-        </div>
+        <span class="px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 w-fit shrink-0">Oct 2025 – Aug 2026</span>
       </div>
-    </section>
 
-    <!-- SKILLS BENTO GRID SECTION -->
-    <section id="skills" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Toolkit</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Skills</h2>
+      <ul class="space-y-4 text-[15px] text-slate-600 dark:text-slate-300 leading-[1.75] max-w-[68ch]">
+        <li class="flex gap-3.5">
+          <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+          <span>Led a <strong class="text-slate-900 dark:text-white font-semibold">16+ person cross-functional team</strong> across Frontend, Backend, Mobile, UI/UX, and QA, shipping <strong class="text-slate-900 dark:text-white font-semibold">8 production releases</strong> of <strong class="text-slate-900 dark:text-white font-semibold">Talyn360</strong> and <strong class="text-slate-900 dark:text-white font-semibold">Campus Closet</strong>.</span>
+        </li>
+        <li class="flex gap-3.5">
+          <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+          <span>Translated stakeholder goals into structured <strong class="text-slate-900 dark:text-white font-semibold">BRDs, FRDs, and SRS documentation</strong>, breaking initiatives into epics and <strong class="text-slate-900 dark:text-white font-semibold">150+ Jira user stories</strong> with clear acceptance criteria and Figma wireframes.</span>
+        </li>
+        <li class="flex gap-3.5">
+          <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+          <span>Validated <strong class="text-slate-900 dark:text-white font-semibold">40+ FastAPI endpoints</strong> in Postman and led UAT and sanity testing so every release deployed cleanly with signed-off requirements.</span>
+        </li>
+        <li class="flex gap-3.5">
+          <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+          <span>Facilitated daily stand-ups, sprint planning, reviews, and retrospectives to improve sprint predictability and release cadence.</span>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Role 2 -->
+    <article class="bento-card reveal p-7 sm:p-10 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 mb-7 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="text-xl sm:text-[22px] font-bold text-slate-900 dark:text-white">Backend Developer Intern · Python & FastAPI</h3>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">★ Best Intern of the Month</span>
+          </div>
+          <p class="text-[15px] font-medium text-slate-600 dark:text-slate-400 mt-2">Alpha IT Managed Services · Mohali, India</p>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
-          <!-- Project Management (spans 3 cols on lg) -->
-          <div class="lg:col-span-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
-              Project Management
-            </h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Planning</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Milestones</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Risk &amp; Issues</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Dependencies</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Stakeholders</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Status Reporting</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Release Coordination</span>
-            </div>
-          </div>
-
-          <!-- Business Analysis (spans 3 cols on lg) -->
-          <div class="lg:col-span-3 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              Business Analysis
-            </h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">BRD</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">FRD</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">SRS</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Epics</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">User Stories</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Acceptance Criteria</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">RTM</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Gap Analysis</span>
-            </div>
-          </div>
-
-          <!-- Agile / SDLC (spans 2 cols on lg) -->
-          <div class="lg:col-span-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
-              Agile / SDLC
-            </h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Scrum</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Kanban</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Sprint Planning</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Backlog Refinement</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Retrospectives</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">UAT</span>
-            </div>
-          </div>
-
-          <!-- Tools (spans 2 cols on lg) -->
-          <div class="lg:col-span-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-              Tools
-            </h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Jira</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Confluence</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Excel</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Power BI</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Postman</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Git / GitHub</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Bitbucket</span>
-            </div>
-          </div>
-
-          <!-- Technical (spans 2 cols on lg) -->
-          <div class="lg:col-span-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 shadow-sm">
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
-              Technical
-            </h3>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Python</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">SQL</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">PostgreSQL</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">FastAPI</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">REST APIs</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">JSON</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Flutter</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">LLMs / RAG</span>
-              <span class="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">Azure AI Studio</span>
-            </div>
-          </div>
-        </div>
+        <span class="px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-paper dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 w-fit shrink-0">Apr 2025 – Oct 2025</span>
       </div>
-    </section>
 
-    <!-- SAMPLE PM & BA ARTIFACTS SECTION -->
-    <section id="artifacts" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Proof of execution</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Sample PM &amp; BA Artifacts</h2>
+      <ul class="space-y-4 text-[15px] text-slate-600 dark:text-slate-300 leading-[1.75] max-w-[68ch]">
+        <li class="flex gap-3.5">
+          <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-coral-500 shrink-0"></span>
+          <span>Engineered backend microservices using <strong class="text-slate-900 dark:text-white font-semibold">Python, FastAPI, and PostgreSQL</strong>, translating functional specifications into reliable REST APIs.</span>
+        </li>
+        <li class="flex gap-3.5">
+          <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-coral-500 shrink-0"></span>
+          <span>Built <strong class="text-slate-900 dark:text-white font-semibold">LLM integrations, RAG pipelines, and vector search indexing</strong> enabling plain-language retrieval across internal knowledge bases.</span>
+        </li>
+        <li class="flex gap-3.5">
+          <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-coral-500 shrink-0"></span>
+          <span>Recognized as <strong class="text-slate-900 dark:text-white font-semibold">Best Intern of the Month</strong> for cross-team coordination and consistent on-time delivery.</span>
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="casestudies" class="pt-16 border-t border-slate-200/90 dark:border-slate-800/90">
+  <div class="mb-12 reveal space-y-3">
+    <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">02 / Featured Case Study</span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Talyn360: Requirement to Release</h2>
+    <p class="text-[15px] text-slate-600 dark:text-slate-400 max-w-[65ch] leading-[1.75]">
+      An end-to-end walkthrough of how requirements move from discovery to production sign-off on an AI-assisted recruitment platform. Sample artifacts are illustrative.
+    </p>
+  </div>
+
+  <div class="reveal rounded-3xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 shadow-xl shadow-slate-900/[0.03] dark:shadow-none">
+    <!-- Case Study Header -->
+    <div class="p-7 sm:p-10 bg-slate-900 text-white border-b border-slate-800">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="inline-flex items-center gap-2 text-xs font-mono text-indigo-300">
+            <span>PLATFORM ARCHITECTURE</span>
+            <span>·</span>
+            <span>AI RECRUITMENT WORKFLOW</span>
           </div>
-
-          <!-- Artifact Tabs + View All Mode -->
-          <div role="tablist" aria-label="Sample PM and BA Artifacts" class="flex flex-wrap gap-2">
-            <button type="button" data-artifact-tab="gherkin" class="artifact-tab-btn active rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all">
-              User Story (Gherkin)
-            </button>
-            <button type="button" data-artifact-tab="triage" class="artifact-tab-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-all">
-              QA Triage SLA
-            </button>
-            <button type="button" data-artifact-tab="mermaid" class="artifact-tab-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-all">
-              Auth API Flow
-            </button>
-            <button type="button" data-artifact-tab="all" class="artifact-tab-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-all">
-              View All
-            </button>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <!-- ARTIFACT 1: Sample user story (Gherkin) -->
-          <div id="panel-gherkin" class="artifact-panel rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-sm overflow-hidden">
-            <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 px-5 py-3.5">
-              <div class="flex items-center gap-2.5">
-                <span class="flex gap-1.5">
-                  <span class="h-3 w-3 rounded-full bg-rose-400/80"></span>
-                  <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
-                  <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
-                </span>
-                <h3 class="font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Sample user story (Gherkin)</h3>
-              </div>
-              <button type="button" onclick="copyRawArtifact('raw-gherkin', 'Gherkin user story copied')" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-colors">
-                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span>Copy</span>
-              </button>
-            </div>
-            <div class="p-5 sm:p-6 overflow-x-auto bg-slate-950 text-slate-100 font-mono text-xs sm:text-sm leading-relaxed">
-<pre><code><span class="text-indigo-400 font-semibold">Feature:</span> User signup &amp; JWT generation
-<span class="text-indigo-400 font-semibold">Epic:</span> Authentication &amp; Role Management
-
-<span class="text-emerald-400 font-semibold">Scenario:</span> Successful registration
-  <span class="text-amber-300 font-semibold">Given</span> a POST to <span class="text-cyan-300">/api/v1/auth/signup</span>
-  <span class="text-amber-300 font-semibold">And</span> a valid email, matching passwords, role ID
-  <span class="text-amber-300 font-semibold">When</span> the payload passes schema validation
-  <span class="text-amber-300 font-semibold">Then</span> the password is stored encrypted
-  <span class="text-amber-300 font-semibold">And</span> <span class="text-emerald-300">HTTP 201</span> returns a signed JWT
-
-<span class="text-emerald-400 font-semibold">Scenario:</span> Duplicate email
-  <span class="text-amber-300 font-semibold">Given</span> an account exists for the email
-  <span class="text-amber-300 font-semibold">When</span> a new signup uses the same email
-  <span class="text-amber-300 font-semibold">Then</span> <span class="text-rose-400">HTTP 409</span> returns <span class="text-rose-300">ERR_EMAIL_ALREADY_EXISTS</span></code></pre>
-            </div>
-            <textarea id="raw-gherkin" class="sr-only" readonly>Feature: User signup & JWT generation
-Epic: Authentication & Role Management
-
-Scenario: Successful registration
-  Given a POST to /api/v1/auth/signup
-  And a valid email, matching passwords, role ID
-  When the payload passes schema validation
-  Then the password is stored encrypted
-  And HTTP 201 returns a signed JWT
-
-Scenario: Duplicate email
-  Given an account exists for the email
-  When a new signup uses the same email
-  Then HTTP 409 returns ERR_EMAIL_ALREADY_EXISTS</textarea>
-          </div>
-
-          <!-- ARTIFACT 2: QA defect triage protocol (sample) -->
-          <div id="panel-triage" class="artifact-panel hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-sm overflow-hidden">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 px-5 py-3.5">
-              <div class="flex items-center gap-2.5">
-                <span class="flex gap-1.5">
-                  <span class="h-3 w-3 rounded-full bg-rose-400/80"></span>
-                  <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
-                  <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
-                </span>
-                <h3 class="font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">QA defect triage protocol (sample)</h3>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" id="toggle-triage-raw" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-colors">
-                  Raw Text
-                </button>
-                <button type="button" onclick="copyRawArtifact('raw-triage', 'QA defect triage protocol copied')" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-colors">
-                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  <span>Copy</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Structured SLA Matrix View -->
-            <div id="triage-matrix-view" class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="rounded-xl border border-rose-500/30 bg-rose-500/5 dark:bg-rose-500/10 p-4">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-700 dark:text-rose-300">P0 Blocker</span>
-                  <span class="font-mono text-xs font-semibold text-rose-700 dark:text-rose-300">2h MTTR target</span>
-                </div>
-                <p class="mt-3 text-sm text-slate-700 dark:text-slate-200">Core flow down, 2h MTTR target, immediate dev escalation.</p>
-              </div>
-
-              <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-500/10 p-4">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-700 dark:text-amber-300">P1 Critical</span>
-                  <span class="font-mono text-xs font-semibold text-amber-700 dark:text-amber-300">8h MTTR target</span>
-                </div>
-                <p class="mt-3 text-sm text-slate-700 dark:text-slate-200">Major feature broken, no workaround, 8h MTTR target.</p>
-              </div>
-
-              <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/5 dark:bg-indigo-500/10 p-4">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">P2 Major</span>
-                  <span class="font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-300">Current sprint</span>
-                </div>
-                <p class="mt-3 text-sm text-slate-700 dark:text-slate-200">Non-critical flaw, fixed in current sprint.</p>
-              </div>
-
-              <div class="rounded-xl border border-slate-400/30 bg-slate-500/5 dark:bg-slate-800/60 p-4">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-xs font-bold uppercase px-2.5 py-1 rounded-md bg-slate-500/20 text-slate-700 dark:text-slate-300">P3 Minor</span>
-                  <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">Later sprint</span>
-                </div>
-                <p class="mt-3 text-sm text-slate-700 dark:text-slate-200">Cosmetic/UI, groomed into a later sprint.</p>
-              </div>
-            </div>
-
-            <!-- Raw Text Toggle View -->
-            <div id="triage-raw-view" class="hidden p-5 sm:p-6 overflow-x-auto bg-slate-950 text-slate-100 font-mono text-xs sm:text-sm leading-relaxed">
-<pre><code>P0 Blocker:  core flow down, 2h MTTR target,
-             immediate dev escalation
-P1 Critical: major feature broken, no
-             workaround, 8h MTTR target
-P2 Major:    non-critical flaw, fixed in
-             current sprint
-P3 Minor:    cosmetic/UI, groomed into a
-             later sprint</code></pre>
-            </div>
-
-            <textarea id="raw-triage" class="sr-only" readonly>P0 Blocker:  core flow down, 2h MTTR target,
-             immediate dev escalation
-P1 Critical: major feature broken, no
-             workaround, 8h MTTR target
-P2 Major:    non-critical flaw, fixed in
-             current sprint
-P3 Minor:    cosmetic/UI, groomed into a
-             later sprint</textarea>
-          </div>
-
-          <!-- ARTIFACT 3: Auth & API verification flow (sample) -->
-          <div id="panel-mermaid" class="artifact-panel hidden rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#111827] shadow-sm overflow-hidden">
-            <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/80 px-5 py-3.5">
-              <div class="flex items-center gap-2.5">
-                <span class="flex gap-1.5">
-                  <span class="h-3 w-3 rounded-full bg-rose-400/80"></span>
-                  <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
-                  <span class="h-3 w-3 rounded-full bg-emerald-400/80"></span>
-                </span>
-                <h3 class="font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Auth &amp; API verification flow (sample)</h3>
-              </div>
-              <button type="button" onclick="copyRawArtifact('raw-mermaid', 'Mermaid sequence diagram copied')" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/50 transition-colors">
-                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span>Copy Mermaid</span>
-              </button>
-            </div>
-            <div class="p-6 sm:p-8 flex items-center justify-center overflow-x-auto bg-slate-50/50 dark:bg-[#0c1220]">
-              <div id="mermaid-container" class="w-full flex justify-center"></div>
-            </div>
-            <textarea id="raw-mermaid" class="sr-only" readonly>sequenceDiagram
-    actor User
-    participant UI as Frontend
-    participant API as FastAPI
-    participant DB as PostgreSQL
-    User->>UI: Submit signup form
-    UI->>API: POST /auth/signup
-    API->>API: Validate schema, hash password
-    API->>DB: Check user exists
-    alt Already exists
-        API-->>UI: 409 Conflict
-    else New user
-        API->>DB: Insert user
-        API-->>UI: 201 Created + JWT
-    end</textarea>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION, CERTIFICATIONS & ACHIEVEMENTS SECTION -->
-    <section id="education" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Background</span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Education, Certifications &amp; Achievements</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Education Column -->
-          <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-7 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-5">
-              <span class="rounded-lg bg-indigo-500/10 p-2 text-indigo-600 dark:text-indigo-400">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path d="M12 14l9-5-9-5-9 5 9 5z" />
-                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                </svg>
-              </span>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Education</h3>
-            </div>
-
-            <ul class="space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-              <li class="border-l-2 border-indigo-500/50 pl-3.5">
-                <p class="font-semibold text-slate-900 dark:text-white">NMIMS, Mumbai</p>
-                <p class="mt-0.5">MBA in Data Science (Distance Education, pursuing)</p>
-                <span class="mt-1 inline-block font-mono text-xs text-slate-500 dark:text-slate-400">2025–2027</span>
-              </li>
-              <li class="border-l-2 border-indigo-500/50 pl-3.5">
-                <p class="font-semibold text-slate-900 dark:text-white">NMIMS</p>
-                <p class="mt-0.5">Diploma in Business Management, 82.33%</p>
-              </li>
-              <li class="border-l-2 border-emerald-500/50 pl-3.5">
-                <p class="font-semibold text-slate-900 dark:text-white">Punjabi University, Patiala</p>
-                <p class="mt-0.5">B.Tech in Computer Science and Engineering, CGPA 8.74/10</p>
-                <span class="mt-1 inline-block font-mono text-xs text-slate-500 dark:text-slate-400">2021–2025</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Course Certificates Column -->
-          <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-7 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-5">
-              <span class="rounded-lg bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-400">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                </svg>
-              </span>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Course Certificates (Sep. 2026)</h3>
-            </div>
-
-            <ul class="space-y-4 text-sm sm:text-base">
-              <li>
-                <a href="https://www.linkedin.com/learning/certificates/c46884e773fc13a50e4a9ad08ab557d40dadb03b90e0f4b95957ffce6d9258a0?trk=share_certificate" target="_blank" rel="noopener noreferrer"
-                  class="group flex items-start justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 p-3.5 hover:border-indigo-500/50 transition-all">
-                  <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                    Atlassian Agile Project Management Professional Certificate
-                  </span>
-                  <svg class="h-4 w-4 shrink-0 mt-1 text-slate-400 group-hover:text-indigo-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </li>
-
-              <li>
-                <a href="https://www.linkedin.com/learning/certificates/333f80a5654ec9c451fad233d70811365bc5a33a8cef791a3d7fe55955e482ad" target="_blank" rel="noopener noreferrer"
-                  class="group flex items-start justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 p-3.5 hover:border-indigo-500/50 transition-all">
-                  <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                    Project Management Foundations (PMI-registered provider, 3.25 PDUs)
-                  </span>
-                  <svg class="h-4 w-4 shrink-0 mt-1 text-slate-400 group-hover:text-indigo-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </li>
-
-              <li>
-                <a href="https://www.linkedin.com/learning/certificates/1ab5825d213fde9eb1457afa416df0871c75316ea2acf9b71f1c9f6d69c3c75a" target="_blank" rel="noopener noreferrer"
-                  class="group flex items-start justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 p-3.5 hover:border-indigo-500/50 transition-all">
-                  <span class="font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                    Microsoft Azure AI Essentials Professional Certificate
-                  </span>
-                  <svg class="h-4 w-4 shrink-0 mt-1 text-slate-400 group-hover:text-indigo-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Achievements Column -->
-          <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-[#111827]/90 p-6 sm:p-7 shadow-sm">
-            <div class="flex items-center gap-2.5 mb-5">
-              <span class="rounded-lg bg-amber-500/10 p-2 text-amber-600 dark:text-amber-400">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                </svg>
-              </span>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Achievements</h3>
-            </div>
-
-            <ul class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500"></span>
-                <span>Best Intern of the Month (2025) at Alpha IT Managed Services</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500"></span>
-                <span>Ranked 2nd in NMIMS Term-End Examinations and 6th overall among 64 candidates</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>
-                <span>Solved 150+ data structures and algorithm problems on LeetCode and GeeksforGeeks</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER / CONTACT SECTION -->
-  <footer id="contact" class="scroll-mt-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#070a11] py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 dark:from-[#111827] dark:via-[#0f172a] dark:to-indigo-950/30 p-8 sm:p-12 shadow-sm">
-        <div class="max-w-2xl">
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Let’s connect</h2>
-          <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Ready to bring structured Agile delivery and technical analysis to your team.
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">Candidate Ranking & Recruiter Copilot</h3>
+          <p class="text-[15px] text-slate-300 leading-[1.75] max-w-[58ch]">
+            Streamlining the hiring lifecycle from job requisition and automated resume scoring through recruiter shortlisting, interview scheduling, and offer placement.
           </p>
         </div>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3.5">
-          <a href="mailto:bajajsimer@gmail.com" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 text-sm sm:text-base font-semibold shadow-md shadow-indigo-600/20 transition-all">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span>bajajsimer@gmail.com</span>
-          </a>
+        <dl class="lg:col-span-5 grid grid-cols-2 gap-3.5 text-xs">
+          <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10">
+            <dt class="text-slate-400 font-mono">Role</dt>
+            <dd class="font-semibold text-white mt-1.5 text-[13px]">Technical BA & Coordinator</dd>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10">
+            <dt class="text-slate-400 font-mono">Squad Size</dt>
+            <dd class="font-semibold text-white mt-1.5 text-[13px]">16+ Cross-Functional</dd>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10">
+            <dt class="text-slate-400 font-mono">Framework</dt>
+            <dd class="font-semibold text-white mt-1.5 text-[13px]">Agile / 2-Week Sprints</dd>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10">
+            <dt class="text-slate-400 font-mono">Core Stack</dt>
+            <dd class="font-semibold text-white mt-1.5 text-[13px]">Jira · Figma · FastAPI</dd>
+          </div>
+        </dl>
+      </div>
 
-          <button type="button" onclick="copyTextDirect('bajajsimer@gmail.com', 'Email copied: bajajsimer@gmail.com')"
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500/60 text-slate-800 dark:text-slate-200 px-4 py-3 text-sm sm:text-base font-semibold transition-all">
-            <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span>Copy Email</span>
-          </button>
+      <!-- Interactive Pipeline Stepper -->
+      <div class="mt-9 pt-7 border-t border-white/10">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Interactive Lifecycle Scope (Click a stage)</span>
+          <span id="stage-note" class="text-xs font-mono text-indigo-300 hidden sm:inline">Core focus: Explainable AI match scoring</span>
+        </div>
+        <ol class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs font-semibold" id="pipeline"></ol>
+      </div>
+    </div>
 
-          <a href="https://www.linkedin.com/in/simarb1/" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500/60 text-slate-800 dark:text-slate-200 px-5 py-3 text-sm sm:text-base font-semibold transition-all">
-            <span>LinkedIn</span>
-            <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
+    <!-- Artifact Navigation Tabs -->
+    <div class="px-7 sm:px-10 pt-8">
+      <div role="tablist" class="inline-flex flex-wrap gap-2 p-2 rounded-2xl bg-paper dark:bg-slate-950 border border-slate-200/90 dark:border-slate-800">
+        <button role="tab" data-tab="brd" class="tab px-4 py-2.5 rounded-xl text-xs font-semibold transition">01 · BRD & Scope</button>
+        <button role="tab" data-tab="story" class="tab px-4 py-2.5 rounded-xl text-xs font-semibold transition">02 · Jira User Stories</button>
+        <button role="tab" data-tab="api" class="tab px-4 py-2.5 rounded-xl text-xs font-semibold transition">03 · API & Flow</button>
+        <button role="tab" data-tab="uat" class="tab px-4 py-2.5 rounded-xl text-xs font-semibold transition">04 · UAT & Release</button>
+      </div>
+    </div>
 
-          <a href="https://github.com/simar755" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500/60 text-slate-800 dark:text-slate-200 px-5 py-3 text-sm sm:text-base font-semibold transition-all">
-            <span>GitHub</span>
-            <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
+    <!-- Artifact Panels -->
+    <div class="p-7 sm:p-10">
+      <!-- Panel 1: BRD -->
+      <div id="panel-brd" class="panel space-y-8">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-rose-500/[0.04] border border-rose-500/20 space-y-2.5">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Problem Statement</h4>
+            <p class="text-[14.5px] text-slate-700 dark:text-slate-300 leading-[1.72]">
+              Manual resume screening caused inconsistent evaluation across recruiters, slow shortlist turnarounds, and repetitive policy lookups.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-indigo-500/[0.04] border border-indigo-500/20 space-y-2.5">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Business Objective</h4>
+            <p class="text-[14.5px] text-slate-700 dark:text-slate-300 leading-[1.72]">
+              Deliver ranked candidate shortlists with transparent match explanations, alongside a citation-backed SOP copilot for recruiters.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-emerald-500/[0.04] border border-emerald-500/20 space-y-2.5">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Boundary & Scope</h4>
+            <p class="text-[14.5px] text-slate-700 dark:text-slate-300 leading-[1.72]">
+              <strong>In Scope:</strong> JD intake, match scoring, SOP Q&A, RBAC.<br/>
+              <strong>Out of Scope:</strong> Payroll processing, external background checks.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-4">Target Success KPIs</div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-paper dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="font-display text-lg font-bold text-indigo-600 dark:text-indigo-400">↓ Shortlist Time</div>
+              <div class="text-xs text-slate-500 mt-1.5 leading-relaxed">Faster first-pass screening</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-paper dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="font-display text-lg font-bold text-coral-600 dark:text-coral-400">↑ Rubric Parity</div>
+              <div class="text-xs text-slate-500 mt-1.5 leading-relaxed">Uniform criteria per role</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-paper dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="font-display text-lg font-bold text-emerald-600 dark:text-emerald-400">< 350ms</div>
+              <div class="text-xs text-slate-500 mt-1.5 leading-relaxed">Vector retrieval target</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-paper dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="font-display text-lg font-bold text-slate-900 dark:text-white">Zero Cross-Leak</div>
+              <div class="text-xs text-slate-500 mt-1.5 leading-relaxed">Strict tenant isolation</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-        <p>© 2026 Simar Rani</p>
-        <p class="font-mono text-xs">SIMAR.RANI · Technical Project Coordinator &amp; Business Analyst</p>
+      <!-- Panel 2: User Stories -->
+      <div id="panel-story" class="panel hidden grid lg:grid-cols-5 gap-7">
+        <div class="lg:col-span-3 space-y-5">
+          <div class="p-6 rounded-2xl bg-paper dark:bg-slate-800/50 border border-slate-200/90 dark:border-slate-700/60 space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">TAL-142</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400">Must Have</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-200/80 dark:bg-slate-700">5 Story Pts</span>
+            </div>
+            <p class="text-[14.5px] leading-[1.75] text-slate-700 dark:text-slate-200">
+              <strong>As a</strong> recruiter, <strong>I want</strong> applicants ranked against a job description with top match reasons displayed, <strong>so that</strong> I can shortlist objectively without manually opening every resume.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-paper dark:bg-slate-800/50 border border-slate-200/90 dark:border-slate-700/60 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">TAL-151</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400">Should Have</span>
+              </div>
+              <p class="text-[13.5px] leading-[1.7] text-slate-600 dark:text-slate-300">
+                <strong>As a</strong> hiring manager, <strong>I want</strong> visibility restricted to my department's requisitions, <strong>so that</strong> candidate privacy stays enforced.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-paper dark:bg-slate-800/50 border border-slate-200/90 dark:border-slate-700/60 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">TAL-163</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400">Should Have</span>
+              </div>
+              <p class="text-[13.5px] leading-[1.7] text-slate-600 dark:text-slate-300">
+                <strong>As a</strong> recruiter, <strong>I want</strong> to query internal hiring SOPs in plain language, <strong>so that</strong> I receive policy answers with source citations.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 rounded-2xl bg-slate-950 border border-slate-800 p-6 font-mono text-xs leading-[1.8] text-slate-300 overflow-x-auto">
+          <div class="text-slate-500 mb-3"># Gherkin Acceptance Criteria · TAL-142</div>
+<pre class="whitespace-pre-wrap"><span class="text-indigo-400">Given</span> a recruiter opens a role with 50+ applicants
+<span class="text-indigo-400">When</span> they trigger <span class="text-emerald-400">"Rank Candidates"</span>
+<span class="text-indigo-400">Then</span> profiles sort descending by match score
+<span class="text-indigo-400">And</span> each row surfaces top 3 skill reasons
+<span class="text-indigo-400">And</span> profiles missing mandatory criteria
+    display a warning badge rather than hiding</pre>
+        </div>
+      </div>
+
+      <!-- Panel 3: API & Flow -->
+      <div id="panel-api" class="panel hidden space-y-7">
+        <ol class="grid md:grid-cols-4 gap-4 text-xs" id="flow"></ol>
+        <div class="grid lg:grid-cols-2 gap-5 font-mono text-xs">
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-6 text-slate-300 overflow-x-auto">
+            <div class="text-indigo-400 font-semibold mb-2">POST /api/v1/candidates/rank</div>
+            <div class="text-slate-500 mb-3">Authorization: Bearer <JWT> · X-Tenant-ID</div>
+            <pre class="leading-relaxed whitespace-pre-wrap">{
+  "job_id": "JD-2041",
+  "top_k": 10
+}</pre>
+          </div>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-6 text-slate-300 overflow-x-auto">
+            <div class="text-emerald-400 font-semibold mb-3">200 OK · Sample Payload</div>
+            <pre class="leading-relaxed whitespace-pre-wrap">{
+  "candidates": [{
+    "id": "C-88",
+    "score": 0.91,
+    "reasons": ["FastAPI", "3 yrs Python"],
+    "flags": []
+  }]
+}</pre>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs font-mono">
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">✓ 40+ FastAPI endpoints validated in Postman</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">✓ 401 / 403 / 422 boundary tests covered</span>
+        </div>
+      </div>
+
+      <!-- Panel 4: UAT & Release -->
+      <div id="panel-uat" class="panel hidden space-y-7">
+        <div class="overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-slate-800">
+          <table class="w-full text-left text-sm min-w-[540px]">
+            <thead class="bg-paper dark:bg-slate-800/70">
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-mono uppercase text-slate-500">
+                <th class="py-4 px-5">Release Gate</th>
+                <th class="py-4 px-5">Verification Activity</th>
+                <th class="py-4 px-5">Owner</th>
+                <th class="py-4 px-5">Exit Criteria</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-slate-600 dark:text-slate-300">
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">01 · API Contract</td>
+                <td class="py-4 px-5">Postman regression suite on Dev & Staging</td>
+                <td class="py-4 px-5">Technical BA</td>
+                <td class="py-4 px-5 font-mono text-xs text-emerald-600 dark:text-emerald-400">100% schemas pass</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">02 · Functional UAT</td>
+                <td class="py-4 px-5">Story walkthroughs vs. Figma prototypes</td>
+                <td class="py-4 px-5">BA & Product</td>
+                <td class="py-4 px-5 font-mono text-xs text-emerald-600 dark:text-emerald-400">All AC signed off</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">03 · Prod Sanity</td>
+                <td class="py-4 px-5">Smoke checks & multi-tenant DB audit</td>
+                <td class="py-4 px-5">Coordinator & QA</td>
+                <td class="py-4 px-5 font-mono text-xs text-emerald-600 dark:text-emerald-400">Zero blocker bugs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-paper dark:bg-slate-800/50 border border-slate-200/90 dark:border-slate-700/60">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-500">Interactive Release Readiness Checklist</span>
+            <span id="check-count" class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400">8 / 8 Ready</span>
+          </div>
+          <ul class="grid sm:grid-cols-2 gap-3 text-[14.5px] text-slate-700 dark:text-slate-300" id="checks"></ul>
+        </div>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- Interactive Logic: Theme Persistence, 3D Tilt, Scroll-Spy, Tabs, Mermaid Rendering & Clipboard -->
-  <script>
-    // 1. Toast Notification Helper
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-message');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
-      }, 2800);
+<!-- PROJECTS -->
+<section id="projects" class="pt-16 border-t border-slate-200/90 dark:border-slate-800/90">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12 reveal">
+    <div>
+      <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">03 / Selected Work</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Projects & Analytics</h2>
+    </div>
+    <div class="flex flex-wrap gap-2" id="project-filters"></div>
+  </div>
+  <div id="projects-grid" class="grid md:grid-cols-2 gap-7"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="pt-16 border-t border-slate-200/90 dark:border-slate-800/90">
+  <div class="mb-12 reveal">
+    <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">04 / Capabilities</span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Skills & Toolkit</h2>
+  </div>
+  <div id="skills-grid" class="grid md:grid-cols-3 gap-7"></div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="pt-16 border-t border-slate-200/90 dark:border-slate-800/90">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+    <div>
+      <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">05 / Credentials</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Verified Certifications</h2>
+    </div>
+    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Select any credential card to inspect details & verify</p>
+  </div>
+  <div id="certs" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="pt-16 border-t border-slate-200/90 dark:border-slate-800/90">
+  <div class="mb-12 reveal">
+    <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 font-semibold">06 / Education</span>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Academic Background</h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-7">
+    <div class="bento-card reveal p-8 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-mono px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-medium">Jun 2025 – Jun 2027</span>
+        <span class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">Rank 2 (Sem 2) · 6th / 64 Overall</span>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">MBA – Data Science</h3>
+        <p class="text-[15px] text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">NMIMS (Narsee Monjee Institute of Management Studies), Mumbai</p>
+      </div>
+    </div>
+
+    <div class="bento-card reveal p-8 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-mono px-3 py-1 rounded-full bg-coral-500/10 text-coral-700 dark:text-coral-300 font-medium">Sep 2021 – May 2025</span>
+        <span class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">CGPA 8.9 / 10 · 1st Rank (Sem 1)</span>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">B.Tech – Computer Science & Engineering</h3>
+        <p class="text-[15px] text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">Punjabi University, Patiala, Punjab</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="pt-16 border-t border-slate-200/90 dark:border-slate-800/90">
+  <div class="reveal rounded-3xl p-8 sm:p-14 bg-slate-900 text-white border border-slate-800 relative overflow-hidden">
+    <div class="absolute -right-24 -bottom-24 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+    <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="text-xs font-mono uppercase tracking-widest text-indigo-300 font-semibold">07 / Next Step</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-[1.2]">
+          Looking for sharper requirements and calmer releases?
+        </h2>
+        <p class="text-slate-300 text-[15.5px] leading-[1.78] max-w-[54ch]">
+          Based in Mohali and open to on-site, hybrid, or remote roles in Business Analysis, Project Coordination, and Junior Project Management.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col gap-3.5">
+        <a href="https://www.linkedin.com/in/simarb1" target="_blank" rel="noopener noreferrer" class="w-full px-6 py-4 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-sm text-center transition">
+          Connect on LinkedIn ↗
+        </a>
+        <div class="flex gap-2.5">
+          <a href="mailto:bajajsimer@gmail.com" class="flex-1 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold text-sm text-center transition">
+            bajajsimer@gmail.com
+          </a>
+          <button id="copy-email" type="button" title="Copy email address" class="px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-mono text-indigo-200 transition">
+            Copy
+          </button>
+        </div>
+        <a href="https://github.com/simar755" target="_blank" rel="noopener noreferrer" class="w-full px-5 py-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-slate-300 font-medium text-sm text-center transition">
+          Explore GitHub (@simar755)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- CERTIFICATE MODAL -->
+<div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+    <button id="modal-close" type="button" aria-label="Close preview" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white grid place-items-center text-sm transition">✕</button>
+    <div id="modal-visual" class="w-full bg-slate-100 dark:bg-slate-950"></div>
+    <div class="p-6 sm:p-7 space-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-paper dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 text-xs">
+        <div>
+          <span class="block text-slate-500 font-mono text-[11px] mb-1">Issued To</span>
+          <span id="modal-recipient" class="font-semibold text-slate-900 dark:text-white"></span>
+        </div>
+        <div>
+          <span class="block text-slate-500 font-mono text-[11px] mb-1">Issue Date</span>
+          <span id="modal-date" class="font-semibold text-slate-900 dark:text-white"></span>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <span class="block text-slate-500 font-mono text-[11px] mb-1">Credential ID</span>
+          <span id="modal-id" class="font-mono text-[11px] font-medium text-indigo-600 dark:text-indigo-400 block truncate"></span>
+        </div>
+      </div>
+      <p id="modal-desc" class="text-[14.5px] text-slate-600 dark:text-slate-300 leading-[1.75]"></p>
+      <div class="flex items-center justify-end gap-3 pt-1">
+        <button id="modal-done" type="button" class="px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Close</button>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Verify Credential ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-full bg-slate-900 text-white text-xs font-mono shadow-xl border border-slate-700">
+  Copied bajajsimer@gmail.com to clipboard
+</div>
+
+<footer class="border-t border-slate-200/90 dark:border-slate-800/90 py-10 text-center text-xs font-mono text-slate-500">
+  © 2026 Simar · Technical Business Analyst & Project Coordinator
+</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// Cursor spotlight on Bento cards
+document.addEventListener('pointermove', (e) => {
+  const card = e.target.closest('.bento-card');
+  if (!card) return;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+}, { passive: true });
+
+// Projects with Filter
+const projects = [
+  {
+    cat: 'Product & Delivery',
+    year: '2025–2026',
+    badge: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
+    title: 'Talyn360 & Campus Closet Delivery',
+    desc: 'Owned requirements elicitation, sprint planning, and UAT sign-off across 8 production releases of two multi-module web and mobile platforms.',
+    tags: ['Jira', 'BRD / FRD', 'Postman', 'Agile / Scrum']
+  },
+  {
+    cat: 'BI & Analytics',
+    year: '2025',
+    badge: 'bg-coral-500/10 text-coral-700 dark:text-coral-300',
+    title: 'Blinkit Sales & Outlet Performance BI',
+    desc: 'Interactive Power BI dashboards tracking revenue drivers, outlet tiers, category mix, and ratings to guide inventory allocation.',
+    tags: ['Power BI', 'Excel Pivot', 'KPI Modeling']
+  },
+  {
+    cat: 'Machine Learning',
+    year: '2025',
+    badge: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+    title: 'Medical Cost Estimator ML App',
+    desc: 'Predicts medical insurance charges from demographic risk factors, benchmarking Linear Regression, SVM, and Decision Trees.',
+    tags: ['Scikit-learn', 'Pandas', 'Regression']
+  },
+  {
+    cat: 'Computer Vision',
+    year: '2024',
+    badge: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
+    title: 'Face Recognition Attendance System',
+    desc: 'Automates classroom attendance through real-time OpenCV face recognition backed by a relational SQLite student database.',
+    tags: ['Python', 'OpenCV', 'SQLite']
+  }
+];
+
+const categories = ['All', 'Product & Delivery', 'BI & Analytics', 'Machine Learning', 'Computer Vision'];
+let activeCat = 'All';
+
+function renderProjects() {
+  const list = activeCat === 'All' ? projects : projects.filter((p) => p.cat === activeCat);
+  $('#projects-grid').innerHTML = list.map((p) => `
+    <article class="bento-card p-7 sm:p-9 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between gap-6">
+      <div class="space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium ${p.badge}">${p.cat}</span>
+          <span class="text-xs font-mono text-slate-400">${p.year}</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white pt-1">${p.title}</h3>
+        <p class="text-[14.5px] text-slate-600 dark:text-slate-400 leading-[1.75]">${p.desc}</p>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
+        ${p.tags.map((t) => `<span class="px-3 py-1 text-xs font-mono rounded-full bg-paper dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderFilters() {
+  $('#project-filters').innerHTML = categories.map((c) => {
+    const isOn = c === activeCat;
+    return `<button type="button" data-cat="${c}" class="px-4 py-2 rounded-full text-xs font-semibold transition ${
+      isOn
+        ? 'bg-slate-900 dark:bg-indigo-500 text-white dark:text-slate-950'
+        : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
+    }">${c}</button>`;
+  }).join('');
+  $$('#project-filters button').forEach((btn) => {
+    btn.onclick = () => {
+      activeCat = btn.dataset.cat;
+      renderFilters();
+      renderProjects();
+    };
+  });
+}
+renderFilters();
+renderProjects();
+
+// Skills
+const skills = [
+  ['Business Analysis & PM', 'text-indigo-600 dark:text-indigo-400', ['BRD / FRD / SRS', 'Agile & Scrum', 'Kanban', 'Jira Admin & Dashboards', 'Confluence', 'UAT & Sanity Testing', 'Figma Wireframing']],
+  ['Data, BI & Analytics', 'text-coral-600 dark:text-coral-400', ['SQL & PostgreSQL', 'Power BI', 'Tableau Public', 'Excel (Pivot, XLOOKUP)', 'KPI & Funnel Analysis']],
+  ['Technical, APIs & Applied AI', 'text-emerald-600 dark:text-emerald-400', ['Python', 'FastAPI & REST APIs', 'Postman', 'LLM Integration & RAG', 'Vector Search', 'Azure AI Studio', 'Git & Bitbucket']]
+];
+
+$('#skills-grid').innerHTML = skills.map((s) => `
+  <div class="bento-card reveal p-7 sm:p-8 bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 space-y-5">
+    <h3 class="text-sm font-mono uppercase tracking-wider font-bold ${s[1]}">${s[0]}</h3>
+    <div class="flex flex-wrap gap-2.5">
+      ${s[2].map((t) => `<span class="px-3.5 py-1.5 rounded-full bg-paper dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 text-[13px] font-medium text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+    </div>
+  </div>
+`).join('');
+
+// Certifications
+const certs = [
+  {
+    style: 'ibm-credly',
+    title: 'IBM SkillsBuild Business Analyst Certificate',
+    issuer: 'IBM SkillsBuild · Credly',
+    recipient: 'Simar Bajaj',
+    date: '11 Dec 2026',
+    id: 'R3kdnHS7 (Credly)',
+    url: 'https://www.credly.com/go/R3kdnHS7',
+    desc: 'Issued by IBM SkillsBuild via Credly. Validates end-to-end business requirements elicitation, stakeholder alignment, data visualization, Tableau/BI storytelling, and solution feasibility analysis.'
+  },
+  {
+    style: 'atlassian-jsm',
+    title: 'Atlassian Credentialed in JSM Fundamentals with AI',
+    issuer: 'Atlassian University',
+    recipient: 'Simar Rani',
+    date: '03 Dec 2026',
+    validThrough: '03 Dec 2027',
+    id: 'AT00317652',
+    url: 'https://www.linkedin.com/in/simarb1/details/certifications/',
+    desc: 'Demonstrates foundational knowledge of Jira Service Management terminology and request lifecycle, SLA-driven prioritization, response management, and Atlassian AI capabilities in agent automation.'
+  },
+  {
+    style: 'linkedin-atlassian',
+    title: 'Atlassian Agile Project Management Professional Certificate',
+    issuer: 'LinkedIn Learning & Atlassian',
+    recipient: 'Simar Bajaj',
+    date: '20 Sep 2026',
+    id: 'c46884e773fc13a50e4a9ad08ab557d40dadb03b90e0f4b95957ffce6d9258a0',
+    skills: ['Jira', 'Agile Methodologies', 'Agile Project Management'],
+    url: 'https://www.linkedin.com/in/simarb1/details/certifications/',
+    desc: '7h 51m joint Learning Path by LinkedIn Learning and Atlassian covering Jira administration, Agile methodologies, backlog refinement, sprint execution, and Agile project management.'
+  },
+  {
+    style: 'linkedin-pmi',
+    title: 'Project Management Foundations (NASBA / CPE)',
+    issuer: 'LinkedIn Learning · NASBA Registry #140940',
+    recipient: 'Simar Bajaj',
+    date: '09 Sep 2026',
+    id: '333180a5654ec9c451fad233d70811365bc5a33a8cef791a3d7fe55955e482ad',
+    url: 'https://www.linkedin.com/in/simarb1/details/certifications/',
+    desc: 'Registered with the National Association of State Boards of Accountancy (NASBA, Registry ID #140940) for 9.40 Continuing Professional Education (CPE) credits in Business Management & Organization.'
+  },
+  {
+    style: 'ibm-plan',
+    title: 'IBM SkillsBuild Agile Explorer',
+    issuer: 'IBM SkillsBuild',
+    recipient: 'Simar Rani',
+    date: 'Dec 2026',
+    id: 'PLAN-716FDF294AB3',
+    url: 'https://www.linkedin.com/in/simarb1/details/certifications/',
+    desc: 'Official IBM SkillsBuild completion credential (PLAN-716FDF294AB3) validating foundational Agile principles, iterative delivery practices, user-centric backlog prioritization, and retrospectives.'
+  },
+  {
+    style: 'linkedin-ms',
+    title: 'Microsoft Azure AI Essentials Professional Certificate',
+    issuer: 'Microsoft & LinkedIn Learning',
+    recipient: 'Simar Rani',
+    date: 'Sep 2026',
+    id: 'Verified on LinkedIn',
+    url: 'https://www.linkedin.com/in/simarb1/details/certifications/',
+    desc: 'Covers generative AI fundamentals, Azure AI Studio workflows, responsible AI governance, and applied enterprise LLM and RAG patterns.'
+  }
+];
+
+function renderCertificateArt(c, large = false) {
+  const pad = large ? 'p-6 sm:p-8' : 'p-3.5';
+  const hClass = large ? 'min-h-[250px]' : 'h-44';
+
+  if (c.style === 'ibm-credly') {
+    return `
+    <div class="relative ${hClass} w-full bg-white text-slate-900 border-b border-slate-200 overflow-hidden select-none flex flex-col justify-between ${pad}">
+      <div class="absolute -left-6 -bottom-6 w-28 h-24 bg-[#24639c] rotate-[38deg]"></div>
+      <div class="absolute top-0 right-4 ${large ? 'w-16 h-16' : 'w-11 h-11'} bg-[#24639c] grid place-items-center">
+        <div class="${large ? 'w-12 h-12 text-[7px]' : 'w-8 h-8 text-[5px]'} rounded-full bg-white text-slate-900 grid place-items-center font-sans leading-tight text-center px-0.5">
+          <span>IBM <strong>SkillsBuild</strong></span>
+        </div>
+      </div>
+      <div class="relative z-10 text-center my-auto pt-2">
+        <div class="font-display font-bold ${large ? 'text-xl sm:text-2xl' : 'text-[13px]'} text-slate-900 leading-tight max-w-[82%] mx-auto">IBM SkillsBuild Business Analyst Certificate</div>
+        <div class="${large ? 'text-[10px] mt-2' : 'text-[7px] mt-1'} uppercase tracking-widest text-slate-500">ISSUED TO</div>
+        <div class="font-medium ${large ? 'text-base' : 'text-[11px]'} text-slate-900">${c.recipient}</div>
+        <div class="mx-auto ${large ? 'mt-3 w-24' : 'mt-1.5 w-14'} shadow-sm">
+          <div class="bg-[#0043ce] text-white text-left ${large ? 'p-2' : 'p-1'} rounded-t-sm">
+            <div class="flex gap-0.5 mb-1"><span class="h-1 flex-1 bg-sky-200"></span><span class="h-1 flex-1 bg-sky-400"></span><span class="h-1 flex-1 bg-blue-500"></span></div>
+            <div class="${large ? 'text-[7px]' : 'text-[4.5px]'} font-semibold leading-tight">IBM SkillsBuild<br/>Business Analyst</div>
+          </div>
+          <div class="h-0 border-l-[28px] ${large ? 'border-l-[48px] border-r-[48px] border-t-[10px]' : 'border-l-[28px] border-r-[28px] border-t-[6px]'} border-l-transparent border-r-transparent border-t-[#0043ce]"></div>
+        </div>
+      </div>
+      <div class="relative z-10 text-center ${large ? 'text-[9px]' : 'text-[6.5px]'} text-slate-500 font-mono">Issued on: 11 DEC 2026 · credly.com/go/R3kdnHS7</div>
+    </div>`;
+  }
+
+  if (c.style === 'atlassian-jsm') {
+    return `
+    <div class="relative ${hClass} w-full bg-white text-slate-900 border-b border-slate-200 overflow-hidden select-none flex flex-col justify-between">
+      <div class="bg-[#f4f5f7] ${large ? 'px-6 py-3.5' : 'px-3.5 py-2'} flex items-center justify-between border-b border-slate-200/80">
+        <div class="font-sans font-medium ${large ? 'text-base' : 'text-[10px]'} text-[#0052CC] leading-tight">Atlassian Credentialed in JSM<br/>Fundamentals with AI</div>
+        <div class="flex items-center gap-1 text-[#0052CC] font-display font-extrabold ${large ? 'text-sm' : 'text-[9px]'} tracking-tight">
+          <svg class="${large ? 'w-4 h-4' : 'w-2.5 h-2.5'}" viewBox="0 0 24 24" fill="#2684FF"><path d="M7.1 11.6c-.3-.4-.9-.4-1.1.1L2.2 19.3c-.2.5.1 1 .7 1h5.6c.3 0 .6-.2.7-.5 1.2-2.5.5-6.1-2.1-8.2zm7-7.1c-1.9 3-2.1 6.7-.5 10l2.5 5.2c.1.3.4.5.7.5h5.6c.5 0 .9-.5.7-1L15.3 4.5c-.3-.5-1-.5-1.2 0z"/></svg>
+          ATLASSIAN
+        </div>
+      </div>
+      <div class="flex-1 ${large ? 'px-6 py-5 gap-6' : 'px-3.5 py-2.5 gap-3'} flex items-center">
+        <div class="shrink-0 relative ${large ? 'w-24 h-28' : 'w-14 h-16'} rounded-b-full bg-gradient-to-b from-[#ffab00] to-[#ffc400] border-2 border-amber-300 shadow-sm flex flex-col items-center justify-center text-center">
+          <svg class="${large ? 'w-4 h-4 mb-1' : 'w-2.5 h-2.5 mb-0.5'}" viewBox="0 0 24 24" fill="#172B4D"><path d="M7.1 11.6c-.3-.4-.9-.4-1.1.1L2.2 19.3c-.2.5.1 1 .7 1h5.6c.3 0 .6-.2.7-.5 1.2-2.5.5-6.1-2.1-8.2zm7-7.1c-1.9 3-2.1 6.7-.5 10l2.5 5.2c.1.3.4.5.7.5h5.6c.5 0 .9-.5.7-1L15.3 4.5c-.3-.5-1-.5-1.2 0z"/></svg>
+          <div class="w-[114%] bg-[#ff8b00] text-slate-950 font-bold ${large ? 'text-[10px] py-0.5' : 'text-[6.5px] py-[1px]'} shadow-xs">Certificate</div>
+          <div class="${large ? 'text-[7px] mt-1' : 'text-[4.5px] mt-0.5'} font-bold text-slate-900 leading-tight px-1">JSM Fundamentals<br/>with AI</div>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 ${large ? 'gap-y-3 text-xs' : 'gap-y-1.5 text-[8px]'} text-left flex-1">
+          <div><div class="font-bold uppercase text-slate-500 ${large ? 'text-[9px]' : 'text-[6px]'}">ISSUED TO</div><div class="text-slate-800 font-medium">${c.recipient}</div></div>
+          <div><div class="font-bold uppercase text-slate-500 ${large ? 'text-[9px]' : 'text-[6px]'}">CREDENTIAL ID</div><div class="text-slate-800 font-mono">${c.id}</div></div>
+          <div><div class="font-bold uppercase text-slate-500 ${large ? 'text-[9px]' : 'text-[6px]'}">DATE EARNED</div><div class="text-slate-700">${c.date}</div></div>
+          <div><div class="font-bold uppercase text-slate-500 ${large ? 'text-[9px]' : 'text-[6px]'}">VALID THROUGH</div><div class="text-slate-700">${c.validThrough}</div></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if (c.style === 'linkedin-atlassian') {
+    return `
+    <div class="relative ${hClass} w-full bg-[#9eb3b8] ${large ? 'p-4' : 'p-2'} select-none flex items-center justify-center overflow-hidden">
+      <div class="w-full h-full bg-white shadow-sm ${large ? 'p-5' : 'p-2.5'} flex flex-col justify-between text-center relative">
+        <div class="flex items-center justify-center gap-3">
+          <span class="font-sans font-bold ${large ? 'text-xs' : 'text-[8px]'} text-[#0A66C2] flex items-center gap-1">Linked<span class="bg-[#0A66C2] text-white px-0.5 rounded-[2px]">in</span> <span class="font-normal text-slate-700">Learning</span></span>
+          <span class="font-display font-extrabold ${large ? 'text-xs' : 'text-[8px]'} text-[#0052CC]">ATLASSIAN</span>
+        </div>
+        <div>
+          <div class="font-sans font-medium ${large ? 'text-lg sm:text-xl' : 'text-[11px]'} text-slate-900 leading-snug">Atlassian Agile Project Management<br/>Professional Certificate</div>
+          <div class="${large ? 'text-xs mt-1.5' : 'text-[7px] mt-0.5'} text-slate-600">Learning Path completed by ${c.recipient} · Sep 20, 2026</div>
+        </div>
+        <div class="flex items-center justify-center gap-1.5 flex-wrap">
+          ${c.skills.map((s) => `<span class="border border-slate-300 rounded-full ${large ? 'px-2.5 py-0.5 text-[9px]' : 'px-1.5 py-[1px] text-[5.5px]'} text-slate-700">${s}</span>`).join('')}
+        </div>
+        <div class="absolute ${large ? 'right-4 bottom-3 w-12 h-12' : 'right-2 bottom-1.5 w-7 h-7'} rounded-full bg-[#6d828c] text-white grid place-items-center border-2 border-dashed border-white/70 shadow">
+          <span class="bg-[#0A66C2] text-white font-bold ${large ? 'text-[10px] px-1' : 'text-[6px] px-0.5'} rounded-[2px]">in</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if (c.style === 'linkedin-pmi') {
+    return `
+    <div class="relative ${hClass} w-full bg-[#9eb3b8] ${large ? 'p-4' : 'p-2'} select-none flex items-center justify-center overflow-hidden">
+      <div class="w-full h-full bg-white shadow-sm ${large ? 'p-5' : 'p-2.5'} flex flex-col justify-between text-center relative">
+        <div class="font-sans font-bold ${large ? 'text-xs' : 'text-[8px]'} text-[#0A66C2] flex items-center justify-center gap-1">Linked<span class="bg-[#0A66C2] text-white px-0.5 rounded-[2px]">in</span> <span class="font-normal text-slate-700">Learning</span></div>
+        <div>
+          <div class="font-sans font-medium ${large ? 'text-lg sm:text-xl' : 'text-[11.5px]'} text-slate-900 leading-snug">Project Management Foundations</div>
+          <div class="${large ? 'text-xs mt-1' : 'text-[7px] mt-0.5'} text-slate-600">Course completed by ${c.recipient} · Sep 09, 2026</div>
+        </div>
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="text-left leading-none">
+            <div class="font-extrabold ${large ? 'text-xs' : 'text-[7.5px]'} text-[#1e3a8a]">CPE · QAS</div>
+            <div class="${large ? 'text-[8px]' : 'text-[5px]'} text-slate-500">NASBA #140940 · 9.40 CPE</div>
+          </div>
+          <span class="border border-slate-300 rounded-full ${large ? 'px-3 py-0.5 text-[10px]' : 'px-2 py-[1px] text-[6px]'} text-slate-700">Project Management</span>
+          <div class="${large ? 'w-11 h-11' : 'w-6 h-6'} rounded-full bg-[#6d828c] text-white grid place-items-center border-2 border-dashed border-white/70">
+            <span class="bg-[#0A66C2] text-white font-bold ${large ? 'text-[9px] px-1' : 'text-[5.5px] px-0.5'} rounded-[2px]">in</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if (c.style === 'ibm-plan') {
+    return `
+    <div class="relative ${hClass} w-full bg-[#f4f4f4] text-slate-900 border-b border-slate-200 overflow-hidden select-none flex flex-col justify-between">
+      <div class="bg-[#a6a6a6] ${large ? 'px-6 py-2.5 text-xs' : 'px-3.5 py-1.5 text-[8px]'} flex items-center justify-between text-slate-950">
+        <span>IBM <strong>SkillsBuild</strong></span>
+        <span class="font-medium">Completion Certificate</span>
+      </div>
+      <div class="flex-1 ${large ? 'px-6 py-4 gap-5' : 'px-3.5 py-2 gap-3'} flex items-center">
+        <div class="shrink-0 flex flex-col items-center">
+          <div class="${large ? 'w-14 h-14 border-[5px]' : 'w-8 h-8 border-[3px]'} rounded-full border-[#f5c842]"></div>
+          <div class="${large ? 'w-7 h-5 -mt-1.5' : 'w-4 h-3 -mt-1'} bg-[#f5c842] [clip-path:polygon(0_0,100%_0,100%_100%,50%_65%,0_100%)]"></div>
+        </div>
+        <div class="text-center flex-1">
+          <div class="${large ? 'text-[10px]' : 'text-[6.5px]'} text-slate-600">This certificate is presented to</div>
+          <div class="font-medium ${large ? 'text-base my-0.5' : 'text-[10px]'} text-slate-900">${c.recipient}</div>
+          <div class="font-bold ${large ? 'text-base sm:text-lg mt-1' : 'text-[10.5px]'} text-slate-950 leading-tight">Agile Explorer</div>
+          <div class="font-mono ${large ? 'text-[10px] mt-1' : 'text-[6.5px] mt-0.5'} text-slate-600">(${c.id})</div>
+        </div>
+      </div>
+      <div class="h-1.5 bg-[#a6a6a6] w-full"></div>
+    </div>`;
+  }
+
+  return `
+  <div class="relative ${hClass} w-full bg-[#9eb3b8] ${large ? 'p-4' : 'p-2'} select-none flex items-center justify-center overflow-hidden">
+    <div class="w-full h-full bg-white shadow-sm ${large ? 'p-5' : 'p-2.5'} flex flex-col justify-between text-center relative">
+      <div class="flex items-center justify-center gap-3">
+        <span class="font-sans font-bold ${large ? 'text-xs' : 'text-[8px]'} text-[#0A66C2] flex items-center gap-1">Linked<span class="bg-[#0A66C2] text-white px-0.5 rounded-[2px]">in</span> <span class="font-normal text-slate-700">Learning</span></span>
+        <span class="font-sans font-semibold ${large ? 'text-xs' : 'text-[8px]'} text-slate-800 flex items-center gap-1">
+          <span class="grid grid-cols-2 gap-[1px] ${large ? 'w-3 h-3' : 'w-2 h-2'}"><span class="bg-[#F25022]"></span><span class="bg-[#7FBA00]"></span><span class="bg-[#00A4EF]"></span><span class="bg-[#FFB900]"></span></span>
+          Microsoft
+        </span>
+      </div>
+      <div>
+        <div class="font-sans font-medium ${large ? 'text-lg sm:text-xl' : 'text-[11px]'} text-slate-900 leading-snug">Microsoft Azure AI Essentials<br/>Professional Certificate</div>
+        <div class="${large ? 'text-xs mt-1.5' : 'text-[7px] mt-0.5'} text-slate-600">Professional Certificate · ${c.recipient} · Sep 2026</div>
+      </div>
+      <div class="flex items-center justify-center gap-1.5">
+        <span class="border border-slate-300 rounded-full ${large ? 'px-2.5 py-0.5 text-[9px]' : 'px-1.5 py-[1px] text-[5.5px]'} text-slate-700">Azure AI Studio</span>
+        <span class="border border-slate-300 rounded-full ${large ? 'px-2.5 py-0.5 text-[9px]' : 'px-1.5 py-[1px] text-[5.5px]'} text-slate-700">Generative AI</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+$('#certs').innerHTML = certs.map((c, idx) => `
+  <button type="button" data-cert="${idx}" class="cert-card bento-card reveal text-left overflow-hidden bg-white dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between group">
+    ${renderCertificateArt(c, false)}
+    <div class="p-6 flex-1 flex flex-col justify-between w-full gap-4">
+      <div>
+        <h3 class="font-display font-bold text-[15.5px] text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition leading-snug">${c.title}</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">${c.issuer}</p>
+      </div>
+      <div class="w-full pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono">
+        <span class="text-slate-500 dark:text-slate-400">${c.date}</span>
+        <span class="text-indigo-600 dark:text-indigo-400 font-semibold group-hover:translate-x-0.5 transition-transform">Inspect ↗</span>
+      </div>
+    </div>
+  </button>
+`).join('');
+
+// Modal Logic
+const modal = $('#cert-modal');
+let lastFocus = null;
+function openCert(i) {
+  lastFocus = document.activeElement;
+  const c = certs[i];
+  $('#modal-visual').innerHTML = renderCertificateArt(c, true);
+  $('#modal-recipient').textContent = c.recipient;
+  $('#modal-date').textContent = c.validThrough ? `${c.date} (Valid thru ${c.validThrough})` : c.date;
+  $('#modal-id').textContent = c.id;
+  $('#modal-desc').textContent = c.desc;
+  $('#modal-link').href = c.url;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  $('#modal-close').focus();
+}
+function closeCert() {
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  if (lastFocus) lastFocus.focus();
+}
+$$('.cert-card').forEach((b) => (b.onclick = () => openCert(+b.dataset.cert)));
+$('#modal-close').onclick = closeCert;
+$('#modal-done').onclick = closeCert;
+modal.onclick = (e) => { if (e.target === modal) closeCert(); };
+
+// Interactive Pipeline Stepper
+const stages = [
+  ['01', 'Requisition', 'Structured JD intake & role rubric definition'],
+  ['02', 'Ingestion', 'Resume parsing & tenant-isolated indexing'],
+  ['03', 'AI Screening', 'Core focus: Explainable AI match scoring'],
+  ['04', 'Interviews', 'Shortlist calibration & panel feedback'],
+  ['05', 'Placement', 'Offer sign-off & onboarding handoff']
+];
+let activeStage = 2;
+function renderPipeline() {
+  $('#pipeline').innerHTML = stages.map((x, i) => {
+    const isSel = i === activeStage;
+    return `
+      <li>
+        <button type="button" data-stage="${i}" class="w-full text-left px-4 py-3.5 rounded-2xl border transition ${
+          isSel
+            ? 'bg-indigo-500/20 border-indigo-400 text-white'
+            : 'bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08]'
+        }">
+          <div class="font-mono text-[10px] ${isSel ? 'text-indigo-300' : 'text-slate-500'}">${x[0]}</div>
+          <div class="mt-0.5">${x[1]}</div>
+        </button>
+      </li>
+    `;
+  }).join('');
+  $('#stage-note').textContent = stages[activeStage][2];
+  $$('#pipeline button').forEach((b) => {
+    b.onclick = () => {
+      activeStage = +b.dataset.stage;
+      renderPipeline();
+    };
+  });
+}
+renderPipeline();
+
+// API Flow
+const flow = [
+  ['01', 'Recruiter UI', 'Selects job, triggers Rank'],
+  ['02', 'FastAPI Gateway', 'JWT + tenant check & validation'],
+  ['03', 'Vector + LLM', 'Top-K retrieval & match reasons'],
+  ['04', 'JSON Response', 'Ranked shortlist & flags']
+];
+$('#flow').innerHTML = flow.map((f) => `
+  <li class="p-5 rounded-2xl bg-paper dark:bg-slate-800/50 border border-slate-200/90 dark:border-slate-700/60 space-y-2">
+    <span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${f[0]}</span>
+    <div class="font-bold text-slate-900 dark:text-white text-sm">${f[1]}</div>
+    <div class="text-slate-600 dark:text-slate-400 leading-relaxed">${f[2]}</div>
+  </li>
+`).join('');
+
+// Interactive Release Checklist
+const checkItems = [
+  'Requirements signed off',
+  'Figma flows approved',
+  'Postman suite green',
+  'UAT acceptance signed',
+  'Tenant isolation audited',
+  'Rollback plan documented',
+  'Release notes shared',
+  'Post-deploy smoke test'
+];
+const checkState = checkItems.map(() => true);
+function renderChecks() {
+  $('#checks').innerHTML = checkItems.map((label, idx) => `
+    <li>
+      <button type="button" data-chk="${idx}" class="flex items-center gap-3 text-left w-full py-1.5 group">
+        <span class="w-5 h-5 rounded-md grid place-items-center text-xs transition ${
+          checkState[idx]
+            ? 'bg-emerald-500 text-white'
+            : 'border border-slate-300 dark:border-slate-600 text-transparent'
+        }">✓</span>
+        <span class="${checkState[idx] ? '' : 'line-through text-slate-400'}">${label}</span>
+      </button>
+    </li>
+  `).join('');
+  const done = checkState.filter(Boolean).length;
+  $('#check-count').textContent = `${done} / ${checkItems.length} Ready`;
+  $$('#checks button').forEach((b) => {
+    b.onclick = () => {
+      const i = +b.dataset.chk;
+      checkState[i] = !checkState[i];
+      renderChecks();
+    };
+  });
+}
+renderChecks();
+
+// Copy Email Toast
+$('#copy-email').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText('bajajsimer@gmail.com');
+  } catch (e) {}
+  const t = $('#toast');
+  t.classList.remove('translate-y-16', 'opacity-0');
+  setTimeout(() => t.classList.add('translate-y-16', 'opacity-0'), 2400);
+};
+
+// Theme & Print
+const root = document.documentElement;
+$('#theme-toggle').onclick = () => {
+  const d = root.classList.toggle('dark');
+  try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+};
+$('#print-btn').onclick = () => window.print();
+
+// Mobile Nav
+const mb = $('#menu-btn');
+const mn = $('#mobile-nav');
+const closeMenu = () => { mn.classList.add('hidden'); mb.setAttribute('aria-expanded', 'false'); };
+mb.onclick = () => {
+  mn.classList.toggle('hidden');
+  mb.setAttribute('aria-expanded', String(!mn.classList.contains('hidden')));
+};
+$$('a', mn).forEach((a) => (a.onclick = closeMenu));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeMenu(); closeCert(); }
+});
+
+// Case Study Tabs
+const tabOn = 'bg-slate-900 dark:bg-indigo-500 text-white dark:text-slate-950 shadow-sm';
+const tabOff = 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400';
+function selectTab(n) {
+  $$('.panel').forEach((p) => p.classList.add('hidden'));
+  $('#panel-' + n).classList.remove('hidden');
+  $$('.tab').forEach((b) => {
+    const a = b.dataset.tab === n;
+    b.className = 'tab px-4 py-2.5 rounded-xl text-xs font-semibold transition ' + (a ? tabOn : tabOff);
+    b.setAttribute('aria-selected', String(a));
+  });
+}
+$$('.tab').forEach((b) => (b.onclick = () => selectTab(b.dataset.tab)));
+selectTab('brd');
+
+// Reveal & Counters
+const io = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
     }
+  });
+}, { threshold: 0.1 });
+$$('.reveal').forEach((el) => io.observe(el));
 
-    // 2. Reliable Clipboard Copy (uses execCommand for iFrame compatibility)
-    function copyTextDirect(text, successMsg = 'Copied to clipboard') {
-      try {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        tempInput.style.position = 'fixed';
-        tempInput.style.left = '-9999px';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-        showToast(successMsg);
-      } catch (err) {
-        showToast('Unable to copy text');
-      }
-    }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$$('[data-count]').forEach((el) => {
+  const end = +el.dataset.count;
+  if (reduce) { el.textContent = end; return; }
+  const t0 = performance.now();
+  const dur = 1300;
+  (function step(t) {
+    const p = Math.min((t - t0) / dur, 1);
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+});
 
-    function copyRawArtifact(textareaId, successMsg) {
-      const el = document.getElementById(textareaId);
-      if (!el) return;
-      copyTextDirect(el.value, successMsg);
-    }
-
-    // 3. Mermaid Diagram Renderer (Theme-Aware)
-    const mermaidDefinition = `sequenceDiagram
-    actor User
-    participant UI as Frontend
-    participant API as FastAPI
-    participant DB as PostgreSQL
-    User->>UI: Submit signup form
-    UI->>API: POST /auth/signup
-    API->>API: Validate schema, hash password
-    API->>DB: Check user exists
-    alt Already exists
-        API-->>UI: 409 Conflict
-    else New user
-        API->>DB: Insert user
-        API-->>UI: 201 Created + JWT
-    end`;
-
-    async function renderMermaidDiagram() {
-      const container = document.getElementById('mermaid-container');
-      if (!container || typeof mermaid === 'undefined') return;
-      const isDark = document.documentElement.classList.contains('dark');
-
-      try {
-        mermaid.initialize({
-          startOnLoad: false,
-          theme: isDark ? 'dark' : 'default',
-          securityLevel: 'loose',
-          fontFamily: 'Inter, sans-serif',
-          sequence: {
-            actorMargin: 50,
-            messageMargin: 35,
-            boxMargin: 10
-          }
-        });
-        const uniqueId = 'mermaid-svg-' + Date.now();
-        const { svg } = await mermaid.render(uniqueId, mermaidDefinition);
-        container.innerHTML = svg;
-      } catch (error) {
-        console.error('Mermaid render error:', error);
-        container.innerHTML = `<pre class="text-xs font-mono text-slate-400 whitespace-pre-wrap">${mermaidDefinition}</pre>`;
-      }
-    }
-
-    // 4. Theme Switcher (Persisted in localStorage, defaults to Dark)
-    function applyTheme(theme) {
-      const html = document.documentElement;
-      if (theme === 'light') {
-        html.classList.remove('dark');
-      } else {
-        html.classList.add('dark');
-      }
-      localStorage.setItem('simar-portfolio-theme', theme);
-      renderMermaidDiagram();
-    }
-
-    // Initialize saved theme immediately
-    (function initTheme() {
-      const saved = localStorage.getItem('simar-portfolio-theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-
-    document.addEventListener('DOMContentLoaded', () => {
-      // Render initial Mermaid diagram
-      renderMermaidDiagram();
-
-      // Theme toggle click listener
-      const themeToggleBtn = document.getElementById('theme-toggle');
-      if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-          const isCurrentlyDark = document.documentElement.classList.contains('dark');
-          applyTheme(isCurrentlyDark ? 'light' : 'dark');
-        });
-      }
-
-      // 5. Mobile Menu Drawer Toggle
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const openIcon = document.getElementById('menu-open-icon');
-      const closeIcon = document.getElementById('menu-close-icon');
-
-      function setMobileMenu(open) {
-        if (!mobileMenu || !mobileMenuBtn) return;
-        mobileMenu.classList.toggle('hidden', !open);
-        mobileMenuBtn.setAttribute('aria-expanded', String(open));
-        openIcon.classList.toggle('hidden', open);
-        closeIcon.classList.toggle('hidden', !open);
-      }
-
-      if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', () => {
-          const isOpen = !mobileMenu.classList.contains('hidden');
-          setMobileMenu(!isOpen);
-        });
-      }
-
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => setMobileMenu(false));
-      });
-
-      // 6. Subtle 3D Tilt & Cursor Spotlight Glow on Cards
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const tiltCards = document.querySelectorAll('.tilt-card');
-
-      if (!prefersReducedMotion) {
-        tiltCards.forEach(card => {
-          card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            // Update spotlight coordinates
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-
-            // Subtle executive 3D perspective tilt (max ~4 deg)
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -3.5;
-            const rotateY = ((x - centerX) / centerX) * 3.5;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
-          });
-
-          card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-          });
-        });
-      }
-
-      // 7. Project Category Filter Pills
-      const filterBtns = document.querySelectorAll('.project-filter-btn');
-      const projectCards = document.querySelectorAll('.project-card');
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-
-          filterBtns.forEach(b => {
-            b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-            b.classList.add('border', 'border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
-          });
-          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-          btn.classList.remove('border', 'border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
-
-          projectCards.forEach(card => {
-            const category = card.getAttribute('data-category');
-            if (filter === 'all' || category === filter) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
-        });
-      });
-
-      // 8. Sample PM & BA Artifacts Tab Switcher + View All Mode
-      const artifactTabs = document.querySelectorAll('.artifact-tab-btn');
-      const artifactPanels = {
-        gherkin: document.getElementById('panel-gherkin'),
-        triage: document.getElementById('panel-triage'),
-        mermaid: document.getElementById('panel-mermaid')
-      };
-
-      artifactTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-artifact-tab');
-
-          artifactTabs.forEach(t => {
-            t.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-            t.classList.add('border', 'border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
-          });
-          tab.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-          tab.classList.remove('border', 'border-slate-200', 'dark:border-slate-800', 'bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
-
-          if (target === 'all') {
-            Object.values(artifactPanels).forEach(panel => panel && panel.classList.remove('hidden'));
-            renderMermaidDiagram();
-          } else {
-            Object.entries(artifactPanels).forEach(([key, panel]) => {
-              if (!panel) return;
-              panel.classList.toggle('hidden', key !== target);
-            });
-            if (target === 'mermaid') {
-              renderMermaidDiagram();
-            }
-          }
-        });
-      });
-
-      // Raw Text Toggle inside QA Triage Protocol
-      const toggleTriageRawBtn = document.getElementById('toggle-triage-raw');
-      const triageMatrixView = document.getElementById('triage-matrix-view');
-      const triageRawView = document.getElementById('triage-raw-view');
-      let isRawTriage = false;
-
-      if (toggleTriageRawBtn && triageMatrixView && triageRawView) {
-        toggleTriageRawBtn.addEventListener('click', () => {
-          isRawTriage = !isRawTriage;
-          triageMatrixView.classList.toggle('hidden', isRawTriage);
-          triageRawView.classList.toggle('hidden', !isRawTriage);
-          toggleTriageRawBtn.textContent = isRawTriage ? 'SLA Cards' : 'Raw Text';
-        });
-      }
-
-      // 9. Active Section Scroll-Spy Navigation
-      const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.nav-link');
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
-          }
-        });
-      }, {
-        rootMargin: '-25% 0px -60% 0px',
-        threshold: 0.05
-      });
-
-      sections.forEach(section => observer.observe(section));
-    });
-  </script>
+// Scroll Progress + Active Nav
+const links = $$('.pill-link');
+const secs = links.map((l) => $(l.getAttribute('href')));
+addEventListener('scroll', () => {
+  const h = root.scrollHeight - innerHeight;
+  $('#progress').style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+  let cur = -1;
+  secs.forEach((s, i) => {
+    if (s && s.getBoundingClientRect().top <= 160) cur = i;
+  });
+  links.forEach((l, i) => l.classList.toggle('active', i === cur));
+}, { passive: true });
+</script>
 </body>
 </html>
